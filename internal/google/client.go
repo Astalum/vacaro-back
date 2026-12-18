@@ -258,7 +258,11 @@ func (c *Client) FreeBusy(ctx context.Context, refreshToken string, calendarIDs 
 			busy = append(busy, BusyInterval{StartAt: interval.Start.UTC(), EndAt: interval.End.UTC()})
 		}
 	}
-	return busy, nil
+	allDay, err := c.allDayBusy(ctx, client, calendarIDs, startAt, endAt)
+	if err != nil {
+		return nil, err
+	}
+	return append(busy, allDay...), nil
 }
 
 func (c *Client) UpsertCalendarEvent(ctx context.Context, refreshToken string, event CalendarEvent) error {

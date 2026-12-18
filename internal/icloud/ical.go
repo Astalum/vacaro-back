@@ -64,7 +64,9 @@ func parseBusy(data, calendarZone, fallbackZone string, accounts ...string) ([]g
 				}
 			}
 		}
-		if declined || status == ical.EventCancelled || strings.EqualFold(transparency, "TRANSPARENT") {
+		startProp := event.Props.Get(ical.PropDateTimeStart)
+		allDay := startProp != nil && startProp.ValueType() == ical.ValueDate
+		if declined || status == ical.EventCancelled || (strings.EqualFold(transparency, "TRANSPARENT") && !allDay) {
 			continue
 		}
 		// iCloud expands recurrence on the server, including overrides and EXDATEs.
@@ -99,7 +101,6 @@ func parseBusy(data, calendarZone, fallbackZone string, accounts ...string) ([]g
 				end = start.AddDate(0, 0, days).Add(end.Sub(start) - time.Duration(days)*24*time.Hour)
 			}
 		}
-		startProp := event.Props.Get(ical.PropDateTimeStart)
 		if event.Props.Get(ical.PropDateTimeEnd) == nil && event.Props.Get(ical.PropDuration) == nil && startProp.ValueType() == ical.ValueDate {
 			end = start.AddDate(0, 0, 1)
 		}

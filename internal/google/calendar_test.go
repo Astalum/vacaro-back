@@ -42,6 +42,10 @@ func TestFreeBusyHandlesProviderFailuresWithoutLosingBusyTime(t *testing.T) {
 					_, _ = w.Write([]byte(`{"access_token":"test-access","token_type":"Bearer","expires_in":3600}`))
 					return
 				}
+				if strings.HasPrefix(r.URL.Path, "/calendars/") {
+					_, _ = w.Write([]byte(`{"timeZone":"Asia/Tokyo","items":[]}`))
+					return
+				}
 				if r.URL.Path != "/freeBusy" {
 					t.Errorf("unexpected path %s", r.URL.Path)
 				}
