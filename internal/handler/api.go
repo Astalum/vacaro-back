@@ -22,6 +22,8 @@ func NewAPI(service *service.Service, sessions *auth.Manager, oauthStates *auth.
 func (a *API) Register(mux *http.ServeMux) {
 	mux.HandleFunc("POST /api/v1/guest-sessions", a.createGuestSession)
 	mux.HandleFunc("POST /api/v1/response-sessions", a.createResponseSession)
+	// Clearing cookies is idempotent and still protected by the global CSRF middleware.
+	mux.HandleFunc("DELETE /api/v1/session", a.deleteSession)
 	mux.HandleFunc("GET /api/v1/invitations/{invite_token}", a.getInvitation)
 	mux.HandleFunc("GET /api/v1/auth/google/start", a.startGoogleLogin)
 	mux.HandleFunc("GET /api/v1/auth/google/callback", a.completeGoogleLogin)
@@ -44,7 +46,6 @@ func (a *API) Register(mux *http.ServeMux) {
 	mux.Handle("GET /api/v1/me", authenticated(a.getMe))
 	mux.Handle("PATCH /api/v1/me", authenticated(a.updateMe))
 	mux.Handle("PUT /api/v1/me/availability-default", authenticated(a.setAvailabilityDefault))
-	mux.Handle("DELETE /api/v1/session", authenticated(a.deleteSession))
 	mux.Handle("POST /api/v1/events", authenticated(a.createEvent))
 	mux.Handle("GET /api/v1/events", authenticated(a.listEvents))
 	mux.Handle("GET /api/v1/events/{event_id}", eventAuthenticated(a.getEvent))

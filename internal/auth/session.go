@@ -95,10 +95,15 @@ func (m *Manager) setCookie(w http.ResponseWriter, name, path string, session Se
 }
 
 func (m *Manager) Clear(w http.ResponseWriter) {
+	m.clearCookie(w, CookieName, "/")
+	m.clearCookie(w, ResponseCookieName, "/api/v1/events/")
+}
+
+func (m *Manager) clearCookie(w http.ResponseWriter, name, path string) {
 	http.SetCookie(w, &http.Cookie{
-		Name:     CookieName,
+		Name:     name,
 		Value:    "",
-		Path:     "/",
+		Path:     path,
 		MaxAge:   -1,
 		HttpOnly: true,
 		Secure:   m.secure,

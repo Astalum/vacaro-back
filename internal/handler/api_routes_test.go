@@ -44,7 +44,6 @@ func TestAuthenticatedAPIRoutesRequireSession(t *testing.T) {
 		{http.MethodGet, "/api/v1/me"},
 		{http.MethodPatch, "/api/v1/me"},
 		{http.MethodPut, "/api/v1/me/availability-default"},
-		{http.MethodDelete, "/api/v1/session"},
 		{http.MethodPost, "/api/v1/events"},
 		{http.MethodGet, "/api/v1/events"},
 		{http.MethodGet, "/api/v1/events/event-1"},

@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM golang:1.26.7-alpine3.24 AS development
+FROM golang:1.26.12-alpine3.24 AS development
 
 WORKDIR /app
 
@@ -13,7 +13,7 @@ EXPOSE 8080
 
 CMD ["go", "run", "./cmd/api"]
 
-FROM golang:1.26.7-alpine3.24 AS build
+FROM golang:1.26.12-alpine3.24 AS build
 
 WORKDIR /src
 

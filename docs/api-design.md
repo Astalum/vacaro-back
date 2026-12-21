@@ -254,7 +254,7 @@ X-Vacaro-CSRF: same-origin
 | `POST` | `/api/v1/response-sessions` | 不要 | `201` |
 | `GET` | `/api/v1/me` | 必要 | `200` |
 | `PATCH` | `/api/v1/me` | 必要 | `200` |
-| `DELETE` | `/api/v1/session` | 必要 | `204` |
+| `DELETE` | `/api/v1/session` | 不要（CSRF対策は必要） | `204` |
 | `POST` | `/api/v1/events` | 必要 | `201` |
 | `GET` | `/api/v1/events` | 必要 | `200` |
 | `GET` | `/api/v1/events/{event_id}` | 参加者 | `200` |
@@ -371,7 +371,7 @@ Response: `200`、`data`は更新後のUser。
 DELETE /api/v1/session
 ```
 
-セッションCookieを削除し、`204`を返す。
+通常セッションと再回答用セッションの両方のCookieを、それぞれのPathで削除し、`204`を返す。通常セッションが期限切れの場合も実行でき、繰り返し呼び出しても`204`を返す。認証の有無にかかわらず、専用ヘッダー・Origin検証によるCSRF対策を適用する。フロントエンドは成功後に、このブラウザに保存した再回答リンクと招待リンクを削除する。
 
 ### 6.5 再回答セッション作成
 
